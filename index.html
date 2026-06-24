@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Desbloqueio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#050505;
+    color:#00ff88;
+    font-family:Consolas, monospace;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.card{
+    width:90%;
+    max-width:700px;
+    background:#111;
+    border:1px solid #00ff88;
+    border-radius:15px;
+    padding:35px;
+    box-shadow:0 0 30px rgba(0,255,136,.2);
+    text-align:center;
+}
+
+h1{
+    margin-bottom:15px;
+}
+
+p{
+    color:#bdbdbd;
+    margin-bottom:20px;
+}
+
+input{
+    width:180px;
+    padding:12px;
+    font-size:22px;
+    text-align:center;
+    border:none;
+    border-bottom:2px solid #00ff88;
+    background:#000;
+    color:#00ff88;
+    outline:none;
+}
+
+button{
+    display:block;
+    margin:25px auto 0;
+    padding:12px 30px;
+    background:#00ff88;
+    color:#000;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#erro{
+    color:#ff5d5d;
+    margin-top:20px;
+    height:20px;
+}
+
+#loading{
+    display:none;
+    margin-top:30px;
+    font-size:18px;
+}
+
+#enigma{
+    display:none;
+    margin-top:35px;
+    text-align:left;
+    font-size:22px;
+    line-height:1.7;
+    white-space:pre-wrap;
+    border-left:4px solid #00ff88;
+    padding-left:20px;
+}
+
+.cursor{
+    animation:piscando .7s infinite;
+}
+
+@keyframes piscando{
+50%{opacity:0;}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🔒 ACESSO RESTRITO</h1>
+
+<p>Digite o código para desbloquear o próximo enigma.</p>
+
+<input
+id="codigo"
+type="password"
+maxlength="4"
+placeholder="••••">
+
+<button onclick="verificar()">DESBLOQUEAR</button>
+
+<div id="erro"></div>
+
+<div id="loading">
+Desbloqueando<span class="cursor">...</span>
+</div>
+
+<div id="enigma"></div>
+
+</div>
+
+<script>
+
+const texto = `Sou um lugar pouco visitado, mas muito importante.
+
+O que guardo não serve para comer nem para brincar,
+
+mas ajuda tudo a ficar em seu devido lugar.
+
+Onde estou?`;
+
+function escrever(){
+
+    let i = 0;
+
+    const caixa = document.getElementById("enigma");
+
+    caixa.style.display="block";
+    caixa.innerHTML="";
+
+    function digitar(){
+
+        if(i < texto.length){
+
+            caixa.innerHTML += texto.charAt(i);
+            i++;
+            setTimeout(digitar,35);
+
+        }
+
+    }
+
+    digitar();
+
+}
+
+function verificar(){
+
+    const codigo=document.getElementById("codigo").value;
+
+    const erro=document.getElementById("erro");
+
+    if(codigo==="1332"){
+
+        erro.innerHTML="";
+
+        document.getElementById("loading").style.display="block";
+
+        setTimeout(()=>{
+
+            document.getElementById("loading").style.display="none";
+
+            escrever();
+
+        },1800);
+
+    }else{
+
+        erro.innerHTML="❌ Código incorreto.";
+
+    }
+
+}
+
+document.getElementById("codigo").addEventListener("keypress",function(e){
+
+if(e.key==="Enter") verificar();
+
+});
+
+</script>
+
+</body>
+</html>
